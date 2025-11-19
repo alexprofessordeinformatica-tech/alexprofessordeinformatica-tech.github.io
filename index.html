@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EE Romualdo José da Costa</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: rgb(195, 183, 248);
+            font-family: "Segoe UI", Arial, sans-serif;
+            display: flex;
+            flex-direction: column; 
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 800;
+            color: #2a215b;
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            background: rgb(222, 220, 255);
+            padding: 25px 35px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.14);
+            display: flex;
+            gap: 40px;
+            box-sizing: border-box;
+        }
+
+        .left, .right {
+            flex: 1;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: 600;
+            display: block;
+            margin-top: 10px;
+            color: #2d2362;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border-radius: 8px;
+            border: 1px solid #b9b9b9;
+            font-size: 16px;
+            background: #faf8ff;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #8a4dff;
+            outline: none;
+            box-shadow: 0 0 8px #c6a3ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 18px;
+            background: linear-gradient(90deg, #8a4dff, #b388ff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 3px 12px rgba(137, 73, 255, 0.6);
+        }
+
+        #resultado {
+            padding: 20px;
+            background: #cdb0ff;
+            border-left: 10px solid #b388ff;
+            border-radius: 8px;
+            font-size: 17px;
+            min-height: 80px;
+            margin-top: 30px;
+            line-height: 1.4;
+            color: #2c1f57;
+        }
+
+        .image-box {
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            margin-top: 29px;
+            border: 3px solid #b388ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="titulo-principal">Verifique os Benefícios</h1>
+
+    <div class="container">
+
+        <div class="left">
+
+            <label>Renda Familiar Total (R$):</label>
+            <input type="number" id="renda" placeholder="ex: 1500">
+
+            <label>Número de Pessoas na Casa:</label>
+            <input type="number" id="pessoas" placeholder="ex: 4">
+
+            <label>Idade:</label>
+            <input type="number" id="idade" placeholder="ex: 20">
+
+            <label>Está Estudando?</label>
+            <select id="estudando">
+                <option value="">Selecione</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+
+            <label>Possui Deficiência?</label>
+            <select id="deficiencia">
+                <option value="">Selecione</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+
+            <label>Está Empregado Formalmente?</label>
+            <select id="empregado">
+                <option value="">Selecione</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+
+            <!-- ADICIONADO: CAMPO DO CADÚNICO -->
+            <label>Inscrito no Cadastro Único (CadÚnico)?</label>
+            <select id="cadunico">
+                <option value="">Selecione</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+            <!-- FIM ADIÇÃO -->
+
+            <button onclick="verificar()">Verificar</button>
+        </div>
+
+        <div class="right">
+
+            <div class="image-box">
+                <img src="imagem beneficio.jpg" alt="Benefícios">
+            </div>
+
+            <div id="resultado">
+                Preencha os dados ao lado e clique em "Verificar".
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function verificar() {
+    let renda = document.getElementById("renda").value;
+    let pessoas = document.getElementById("pessoas").value;
+    let idade = document.getElementById("idade").value;
+    let estudando = document.getElementById("estudando").value;
+    let deficiencia = document.getElementById("deficiencia").value;
+    let empregado = document.getElementById("empregado").value;
+    let cadunico = document.getElementById("cadunico").value;
+
+    let resultado = document.getElementById("resultado");
+
+    // CONVERSÃO
+    renda = Number(renda);
+    pessoas = Number(pessoas);
+    idade = Number(idade);
+
+    // VALIDAÇÃO CORRETA
+    if (renda === "" || renda < 0 || pessoas <= 0 || idade <= 0 ||
+        !estudando || !deficiencia || !empregado || !cadunico) {
+
+        resultado.innerHTML = "⚠️ Preencha todos os campos corretamente!";
+        resultado.style.color = "red";
+        return;
+    }
+
+    let rendaPerCapita = renda / pessoas;
+    let mensagem = "";
+
+    /* BOLSA FAMÍLIA */
+    if (rendaPerCapita <= 218) {
+        mensagem += "✔ Pode ter direito ao Bolsa Família.<br>";
+    }
+
+    /* JOVEM APRENDIZ */
+    if (idade >= 14 && idade <= 24 && estudando === "sim") {
+        mensagem += "✔ Pode ter direito ao Jovem Aprendiz.<br>";
+    }
+
+    /* BPC */
+    if (deficiencia === "sim") {
+        mensagem += "✔ Pode ter direito ao Benefício para Pessoa com Deficiência (BPC).<br>";
+    }
+
+    /* PÉ-DE-MEIA */
+    if (idade >= 15 && idade <= 18 && estudando === "sim" && cadunico === "sim") {
+        mensagem += "✔ Pode ter direito ao Pé-de-Meia (benefício estudantil do ensino médio).<br>";
+    }
+
+    /* VALE-GÁS */
+    const salarioMinimo = 1450;
+    const limite = salarioMinimo / 2;
+
+    if (cadunico === "sim" && rendaPerCapita <= limite) {
+        mensagem += "✔ Pode ter direito ao Vale-Gás.<br>";
+    }
+
+    if (mensagem === "") {
+        mensagem = "❌ Nenhum benefício identificado com base nos dados.";
+    }
+
+    resultado.style.color = "black";
+    resultado.innerHTML = mensagem;
+}
+
+    </script>
+
+<footer style="
+    margin-top: 40px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 18px;
+    color: #2a215b;
+    font-weight: 600;
+">
+    <strong>Escola Estadual Romualdo José da Costa</strong><br><br>
+
+    <a href="https://www.instagram.com/rojoco_ofc/" target="_blank" style="text-decoration: none;">
+        <img src="Instagram_icon.png" alt="Instagram" 
+             style="width: 40px; vertical-align: middle; margin-right: 8px;">
+        <span style="color: black;">Instagram</span>
+        <span style="color: #8a4dff; font-weight: bold;">@rojoco_ofc</span>
+    </a>
+</footer>
+
+</body>
+</html>
